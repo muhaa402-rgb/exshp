@@ -26,4 +26,18 @@ export interface ProductReview {
     skip: number;
     limit: number;
   }
+
+  export interface ProductCategory {
+    slug: string;
+    name: string;
+    url: string;
+  }
+  
+  export interface ProductsQueryArgs {
+    limit?: number;
+    skip?: number;
+    q?: string;
+    category?: string;
+  }
+  
   
