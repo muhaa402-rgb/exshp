@@ -39,5 +39,34 @@ export interface ProductReview {
     q?: string;
     category?: string;
   }
+
+  export interface LoginRequest {
+    username: string;
+    password: string;
+  }
+  
+  export interface LoginResponse {
+    id: number;
+    username: string;
+    firstName: string;
+    lastName: string;
+    image: string;
+    accessToken: string;
+  }
+  
+  export interface UserProfile {
+    id: number;
+    username: string;
+    firstName: string;
+    lastName: string;
+    image: string;
+  }
+  
+  export interface CreateProductRequest {
+    title: string;
+    price: number;
+    category: string;
+    description: string;
+  }
   
   

@@ -12,6 +12,7 @@ import {
 } from 'redux-persist';
 import { productsApi } from '../features/products/productsApi';
 import favoritesReducer from '../features/favorites/favoritesSlice';
+import authReducer from '../features/auth/authSlice';
 
 const localStorageAdapter: Storage = {
   getItem: (key) => Promise.resolve(window.localStorage.getItem(key)),
@@ -25,20 +26,21 @@ const localStorageAdapter: Storage = {
   },
 };
 
-const favoritesPersistConfig = {
-  key: 'favorites',
-  storage: localStorageAdapter,
-};
-
 const persistedFavoritesReducer = persistReducer(
-  favoritesPersistConfig,
+  { key: 'favorites', storage: localStorageAdapter },
   favoritesReducer
+);
+
+const persistedAuthReducer = persistReducer(
+  { key: 'auth', storage: localStorageAdapter },
+  authReducer
 );
 
 export const store = configureStore({
   reducer: {
     [productsApi.reducerPath]: productsApi.reducer,
     favorites: persistedFavoritesReducer,
+    auth: persistedAuthReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -52,4 +54,3 @@ export const persistor = persistStore(store);
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-
